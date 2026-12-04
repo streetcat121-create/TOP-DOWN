@@ -29,7 +29,17 @@ public class Door : MonoBehaviour
         Inventory inventory = player.GetComponent<Inventory>();
         if (inventory.keys >= needKeys)
         {
-            player.position = target.position;
+            if(target.GetComponent<SceneMove>() !=null)
+            {
+                target.GetComponent<SceneMove>().Go();
+            }
+            else
+            {
+                player.position = target.position;
+            }
+            
+
+
         }
         else { lockedTalk.Say(); }
     }

@@ -804,7 +804,7 @@ MonoBehaviour:
     text: "\uC5C4\uB9C8\uAC00 \uC2E4\uC885\uB41C\uC9C0 \uC77C\uC8FC\uC77C"
     portrait: {fileID: 7755990604602466899, guid: 751f71d36696d9c46993e881c585b24c, type: 3}
   - speaker: 
-    text: "\uACBD\uCC30\uC740 \uB3C4\uC6C0\uC774\uC548\uB418\uACE0"
+    text: "\uACBD\uCC30\uC740 \uC77C\uC744 \uC548\uD558\uACE0"
     portrait: {fileID: 0}
   - speaker: 
     text: "\uB0B4\uAC00 \uC9C1\uC811 \uBCD1\uC6D0\uC5D0 \uCC3E\uC544\uAC00\uC57C\uACA0\uC5B4"
@@ -812,7 +812,7 @@ MonoBehaviour:
   picture: {fileID: 411887144}
   nameText: {fileID: 150327733}
   bodyText: {fileID: 76586526}
-  nextScene: SampleScene
+  nextScene: Stage1
 --- !u!1 &1961938385
 GameObject:
   m_ObjectHideFlags: 0

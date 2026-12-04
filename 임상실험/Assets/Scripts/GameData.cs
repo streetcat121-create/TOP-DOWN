@@ -15,5 +15,8 @@ public static class GameData
         hp = 10;
         attack = 2;
         potions = 0;
-    }
+        keys = 0;
+        
+}
+  public static int keys = 0;
 }
