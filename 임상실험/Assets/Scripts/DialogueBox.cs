@@ -15,12 +15,15 @@ public class DialogueBox : MonoBehaviour
     public Talk nearTalk;
     public Door nearDoor;
     public Image portraitImage;
-
+    
+    private int pick = 1;
     private Talk current;
     private int index = 0;
     private bool choosing = false;
     void Update()
     {
+        if (Time.timeScale == 0f) { return; }
+
         Keyboard kb = Keyboard.current;
         if (choosing)
         {
