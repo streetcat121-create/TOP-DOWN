@@ -27,8 +27,12 @@ public class DialogueBox : MonoBehaviour
         Keyboard kb = Keyboard.current;
         if (choosing)
         {
-            if (kb.digit1Key.wasPressedThisFrame) { Choose(1); }
-            else if (kb.digit2Key.wasPressedThisFrame) { Choose(2); }
+            bool up = kb.wKey.wasPressedThisFrame;
+            bool down = kb.sKey.wasPressedThisFrame;
+            if (up) { pick = 1; DrawChoices(); }
+            if (down) { pick = 2; DrawChoices(); }
+            if (kb.eKey.wasPressedThisFrame) { Choose(pick); }
+
         }
         else if (kb.eKey.wasPressedThisFrame)
         {
@@ -59,15 +63,30 @@ public class DialogueBox : MonoBehaviour
     {
         index += 1;
         if (index < current.lines.Length) { ShowLine(); }
-        else { Close(); }
+        else
+        {
+            Talk ended = current;
+            Close();
+            ended.onEnd.Invoke();
+        }
     }
-    void ShowChoices()
+
+
+void ShowChoices()
     {
         choosing = true;
-        choiceText1.text = "1. " + current.choice1;
-        choiceText2.text = "2. " + current.choice2;
+        pick = 1;
+        DrawChoices();
         choicePanel.SetActive(true);
     }
+    void DrawChoices()
+    {
+        choiceText1.text = "   " + current.choice1;
+        choiceText2.text = "   " + current.choice2;
+        if (pick == 1) { choiceText1.text = "> " + current.choice1; }
+        else { choiceText2.text = "> " + current.choice2; }
+    }
+
     void Choose(int number)
     {
         Talk chosen = current;

@@ -24,8 +24,11 @@ public class TopDownPlayer : MonoBehaviour
     }
     void OnMove(InputValue value)
     {
-        moveInput = value.Get<Vector2>();
-        if (moveInput != Vector2.zero) { facingDir = moveInput; }
+        if (!dialogueBox.panel.activeSelf)
+        {
+            moveInput = value.Get<Vector2>();
+            if (moveInput != Vector2.zero) { facingDir = moveInput; }
+        }
     }
     void Update()
     {
